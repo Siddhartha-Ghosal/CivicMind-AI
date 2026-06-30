@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile tracking reputation, points, and badges.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique user ID (matches Auth UID)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL to user profile photo."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total reputation points earned."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Unlocked badges/achievements."
+        },
+        "totalReports": {
+          "type": "integer",
+          "description": "Number of issues reported by this user."
+        },
+        "joinedAt": {
+          "type": "integer",
+          "description": "Timestamp when the profile was created."
+        }
+      },
+      "required": ["id", "name", "email", "photoURL", "points", "badges", "totalReports", "joinedAt"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "A reported community civic issue with metadata, upvotes, and AI analysis.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the issue report."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the reported issue."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the problem."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the issue (e.g. Pothole, Water Leakage)."
+        },
+        "severity": {
+          "type": "string",
+          "description": "Severity tier of the issue (Critical, High, Medium, Low)."
+        },
+        "location": {
+          "type": "object",
+          "description": "Geographical location coordinates and street address."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Uploaded image URL of the issue."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current resolution status (Reported, Verified, In Progress, Resolved)."
+        },
+        "upvotes": {
+          "type": "array",
+          "description": "List of user IDs who upvoted the issue."
+        },
+        "reportedBy": {
+          "type": "string",
+          "description": "User ID of the reporter."
+        },
+        "reportedByName": {
+          "type": "string",
+          "description": "Display name of the reporter."
+        },
+        "reportedByPhoto": {
+          "type": "string",
+          "description": "Profile picture of the reporter."
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Timestamp when the report was created."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Points awarded for reporting this issue."
+        },
+        "aiAnalysis": {
+          "type": "object",
+          "description": "CivicMind AI insights, impact assessments, and authority letters."
+        }
+      },
+      "required": ["id", "title", "category", "severity", "location", "imageUrl", "status", "upvotes", "reportedBy", "reportedByName", "reportedByPhoto", "createdAt", "points", "aiAnalysis"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a reported community civic issue.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the comment."
+        },
+        "issueId": {
+          "type": "string",
+          "description": "ID of the issue this comment belongs to."
+        },
+        "userId": {
+          "type": "string",
+          "description": "ID of the user who posted the comment."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Display name of the commenter."
+        },
+        "userPhoto": {
+          "type": "string",
+          "description": "Profile picture of the commenter."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the comment."
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Timestamp when the comment was created."
+        }
+      },
+      "required": ["id", "issueId", "userId", "userName", "userPhoto", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/User"
+      },
+      "description": "Collection of user profile profiles."
+    },
+    "/issues/{issueId}": {
+      "schema": {
+        "$ref": "#/entities/Issue"
+      },
+      "description": "Collection of community-reported civic issues."
+    },
+    "/issues/{issueId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/Comment"
+      },
+      "description": "Comments nested inside a specific civic issue."
+    }
+  }
+}

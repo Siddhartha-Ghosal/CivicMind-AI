@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "database": "ai-studio-communityhero-457d7cf7-cf8d-453a-a83e-5c133306e683"
+  }
+}

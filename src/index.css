@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Custom map marker styles to handle Leaflet image loading correctly */
+.custom-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* High Contrast Light Mode overrides */
+:root.light {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.light {
+  color-scheme: light;
+}
+
+/* Page, Card and Container Background Overrides */
+.light .min-h-screen {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.light #landing-page,
+.light #dashboard-page,
+.light #leaderboard-page,
+.light #my-reports-page,
+.light #report-page,
+.light #issue-detail-page,
+.light main {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Map page specifically */
+.light #map-page-container {
+  background-color: #ffffff !important;
+}
+
+/* Dynamic Cards Background Overrides with High Contrast Border & Shadows */
+.light .bg-\[\#1E293B\],
+.light .bg-slate-800,
+.light .bg-slate-850,
+.light .bg-slate-900\/50,
+.light .bg-slate-900\/80,
+.light .bg-slate-950\/50,
+.light .bg-slate-800\/50,
+.light .bg-slate-800\/40,
+.light .bg-slate-800\/20,
+.light .bg-slate-900,
+.light .bg-slate-950,
+.light .bg-\[\#1E293B\]\/50,
+.light .bg-\[\#1E293B\]\/80,
+.light .bg-\[\#131B2E\],
+.light .bg-\[\#131B2E\]\/50 {
+  background-color: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  border-width: 1.5px !important;
+}
+
+/* Footer & Secondary backgrounds */
+.light footer,
+.light .bg-\[\#0B1222\],
+.light .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.light .bg-slate-900 {
+  background-color: #f1f5f9 !important;
+}
+
+/* All Text colors to High Contrast black/deep slate */
+.light .text-slate-100,
+.light .text-slate-200,
+.light .text-slate-300,
+.light .text-gray-200,
+.light .text-gray-300,
+.light .text-slate-300\/80,
+.light .text-slate-100\/90 {
+  color: #0f172a !important;
+}
+
+.light .text-slate-400,
+.light .text-slate-500,
+.light .text-gray-400,
+.light .text-gray-500,
+.light .text-slate-500\/80,
+.light .text-slate-400\/80 {
+  color: #334155 !important;
+}
+
+.light .text-white {
+  color: #0f172a !important;
+}
+
+/* Section Headings or Special text items */
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light h5,
+.light h6,
+.light .text-white.font-black,
+.light .text-white.font-bold,
+.light .text-white.font-semibold {
+  color: #0f172a !important;
+}
+
+/* Keeping Badge Icons and specific badges readable on Light Theme */
+.light .bg-orange-500\/10,
+.light .bg-orange-500\/20,
+.light .bg-\[\#F97316\]\/10 {
+  background-color: #fef2e8 !important;
+  border-color: #ea580c !important;
+  color: #ea580c !important;
+}
+
+.light .bg-red-500\/10,
+.light .bg-red-500\/20 {
+  background-color: #fef2f2 !important;
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+.light .bg-emerald-500\/10,
+.light .bg-emerald-500\/20 {
+  background-color: #ecfdf5 !important;
+  border-color: #059669 !important;
+  color: #059669 !important;
+}
+
+.light .bg-blue-500\/10,
+.light .bg-blue-500\/20 {
+  background-color: #eff6ff !important;
+  border-color: #2563eb !important;
+  color: #2563eb !important;
+}
+
+.light .bg-purple-500\/10,
+.light .bg-purple-500\/20 {
+  background-color: #faf5ff !important;
+  border-color: #7c3aed !important;
+  color: #7c3aed !important;
+}
+
+.light .bg-yellow-500\/10,
+.light .bg-yellow-500\/20 {
+  background-color: #fefce8 !important;
+  border-color: #ca8a04 !important;
+  color: #ca8a04 !important;
+}
+
+/* Ensure text elements inside badge containers are appropriately colored */
+.light .bg-red-500\/10 *,
+.light .bg-orange-500\/10 *,
+.light .bg-emerald-500\/10 *,
+.light .bg-blue-500\/10 *,
+.light .bg-purple-500\/10 * {
+  color: currentColor !important;
+}
+
+/* Active navigation indicators and CTA buttons remain highly styled and orange */
+.light .bg-[#F97316],
+.light .bg-[#f97316],
+.light .bg-orange-500,
+.light .hover\:bg-orange-600:hover,
+.light .active\:bg-orange-700:active {
+  background-color: #ea580c !important;
+  color: #ffffff !important;
+}
+
+.light .bg-[#F97316] *,
+.light .bg-[#f97316] *,
+.light .bg-orange-500 * {
+  color: #ffffff !important;
+}
+
+/* Borders Accessibility */
+.light .border-slate-800,
+.light .border-slate-700,
+.light .border-slate-600,
+.light .border-slate-800\/60,
+.light .border-slate-700\/80,
+.light .border-slate-700\/60,
+.light .border-slate-800\/30 {
+  border-color: #94a3b8 !important;
+}
+
+/* Form Fields & Interactive controls */
+.light input,
+.light textarea,
+.light select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #64748b !important;
+  border-width: 1.5px !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Map search container wrapper input adjustments */
+.light .bg-slate-900\/80 input,
+.light .bg-slate-900\/80 select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #64748b !important;
+}
+
+/* Leaflet elements */
+.light .leaflet-popup-content-wrapper {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #475569;
+}
+.light .leaflet-popup-tip {
+  background-color: #ffffff !important;
+}
+
+/* Toast override */
+.light .bg-emerald-500\/10,
+.light .bg-red-500\/10,
+.light .bg-blue-500\/10 {
+  background-color: #ffffff !important;
+  border-color: #475569 !important;
+  color: #0f172a !important;
+}
+
+/* Custom styles for the Navbar under high contrast */
+.light #navbar-container {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+.light #navbar-container .text-white {
+  color: #0f172a !important;
+}
+.light #navbar-container button {
+  color: #334155 !important;
+}
+.light #navbar-container button:hover {
+  color: #ea580c !important;
+}
+.light #navbar-container .bg-\[\#1E293B\] {
+  background-color: #e2e8f0 !important;
+  color: #ea580c !important;
+  border-color: #94a3b8 !important;
+}
+.light .bg-slate-800\/50,
+.light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+  border-color: #64748b !important;
+}
+
+/* Transition speed for seamless toggling */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
